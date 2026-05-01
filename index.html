@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Du Solar - Simulador Minimalista</title>
+
+    <!-- Configuração de Prévia para WhatsApp (Meta Tags) -->
+    <meta property="og:title" content="Simulador de Orçamento - Du Solar">
+    <meta property="og:description" content="Selecione seus serviços e obtenha uma estimativa solar instantânea.">
+    <meta property="og:image" content="https://asteryxgg.github.io/du-solar/logo.jpeg">
+    <meta property="og:url" content="https://asteryxgg.github.io/du-solar/">
+    <meta property="og:type" content="website">
+
     <style>
         /* CSS INTEGRADO - IHC Minimalista */
         body { 
@@ -52,7 +60,7 @@
 <body>
 
     <div class="container">
-        <!-- Logo atualizada para .jpeg conforme sua verificação -->
+        <!-- Logo vinculada para exibição correta -->
         <img src="logo.jpeg" alt="Du Solar" class="logo">
         
         <header>
@@ -92,7 +100,7 @@
         const checks = document.querySelectorAll('.servico');
         const display = document.getElementById('valorDisplay');
 
-        // Atualiza o valor total na tela em tempo real
+        // Atualiza o valor total na tela em tempo real[cite: 3]
         checks.forEach(input => {
             input.addEventListener('change', () => {
                 let total = 0;
@@ -103,17 +111,16 @@
             });
         });
 
-        // Função que gera a mensagem detalhada com os itens escolhidos
+        // Função que gera a mensagem detalhada com os itens escolhidos[cite: 3]
         function enviar() {
             const valorTotal = display.innerText;
             const numeroTelefone = "5575981179779";
             
             let itensSelecionados = [];
             
-            // Percorre os itens para saber quais foram marcados[cite: 4]
+            // Percorre os itens para identificar as seleções e extrair o texto[cite: 3]
             checks.forEach(item => {
                 if (item.checked) {
-                    // Pega apenas o texto do serviço (dentro da tag span)
                     const nomeServico = item.parentElement.querySelector('span').innerText;
                     itensSelecionados.push("- " + nomeServico);
                 }
@@ -124,7 +131,7 @@
                 return;
             }
 
-            // Constrói o corpo da mensagem[cite: 4]
+            // Constrói o corpo da mensagem detalhada para o WhatsApp[cite: 3]
             const mensagemIntro = "Olá Du Solar! Gostaria de um orçamento para os seguintes serviços:\n\n";
             const listaServicos = itensSelecionados.join('\n');
             const mensagemFinal = `\n\n*Total Estimado: ${valorTotal}*`;
