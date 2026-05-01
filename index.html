@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Du Solar - Simulador Minimalista</title>
+    <style>
+        /* CSS INTEGRADO - IHC Minimalista */
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            padding: 40px 20px; 
+            background-color: #ffffff; 
+            color: #1a3a3a;
+        }
+        .container { max-width: 400px; width: 100%; text-align: center; }
+        .logo { max-width: 180px; height: auto; margin-bottom: 20px; }
+        h1 { font-size: 1.6rem; margin-bottom: 10px; font-weight: 600; }
+        p { font-size: 0.9rem; color: #666; margin-bottom: 30px; }
+        
+        .lista-servicos { text-align: left; margin-bottom: 30px; }
+        .item { 
+            display: flex; 
+            align-items: center; 
+            padding: 15px; 
+            border-bottom: 1px solid #eee; 
+            cursor: pointer; 
+        }
+        .item:hover { background: #f9f9f9; }
+        .item input { margin-right: 15px; transform: scale(1.2); }
+
+        .total-box { padding: 30px 0; border-top: 1px solid #eee; margin-top: 10px; }
+        .total-box span { font-size: 0.8rem; color: #999; text-transform: uppercase; }
+        .total-box h2 { font-size: 2.5rem; margin-top: 5px; }
+
+        .btn-whats { 
+            background-color: #1a3a3a; 
+            color: white; 
+            border: none; 
+            width: 100%; 
+            padding: 20px; 
+            border-radius: 8px; 
+            font-size: 1rem; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: 0.3s;
+        }
+        .btn-whats:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Logo atualizada para .jpeg conforme sua verificação -->
+        <img src="logo.jpeg" alt="Du Solar" class="logo">
+        
+        <header>
+            <h1>Simulador Solar</h1>
+            <p>Selecione os serviços para o seu orçamento:</p>
+        </header>
+
+        <form id="orcamentoForm">
+            <div class="lista-servicos">
+                <label class="item">
+                    <input type="checkbox" value="150" class="servico">
+                    <span>Consultoria Técnica - R$ 150</span>
+                </label>
+                <label class="item">
+                    <input type="checkbox" value="300" class="servico">
+                    <span>Manutenção Preventiva - R$ 300</span>
+                </label>
+                <label class="item">
+                    <input type="checkbox" value="9000" class="servico">
+                    <span>Inversor Foxss (7 módulos) - R$ 9.000</span>
+                </label>
+            </div>
+
+            <div class="total-box">
+                <span>Total Estimado</span>
+                <h2 id="valorDisplay">R$ 0,00</h2>
+            </div>
+
+            <button type="button" class="btn-whats" onclick="enviar()">
+                Solicitar via WhatsApp
+            </button>
+        </form>
+    </div>
+
+    <script>
+        /* JAVASCRIPT INTEGRADO - Lógica de Cálculo e Mensagem Detalhada */
+        const checks = document.querySelectorAll('.servico');
+        const display = document.getElementById('valorDisplay');
+
+        // Atualiza o valor total na tela em tempo real
+        checks.forEach(input => {
+            input.addEventListener('change', () => {
+                let total = 0;
+                checks.forEach(i => {
+                    if (i.checked) total += parseFloat(i.value);
+                });
+                display.innerText = total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            });
+        });
+
+        // Função que gera a mensagem detalhada com os itens escolhidos
+        function enviar() {
+            const valorTotal = display.innerText;
+            const numeroTelefone = "5575981179779";
+            
+            let itensSelecionados = [];
+            
+            // Percorre os itens para saber quais foram marcados[cite: 4]
+            checks.forEach(item => {
+                if (item.checked) {
+                    // Pega apenas o texto do serviço (dentro da tag span)
+                    const nomeServico = item.parentElement.querySelector('span').innerText;
+                    itensSelecionados.push("- " + nomeServico);
+                }
+            });
+
+            if (itensSelecionados.length === 0) {
+                alert("Por favor, selecione pelo menos um serviço.");
+                return;
+            }
+
+            // Constrói o corpo da mensagem[cite: 4]
+            const mensagemIntro = "Olá Du Solar! Gostaria de um orçamento para os seguintes serviços:\n\n";
+            const listaServicos = itensSelecionados.join('\n');
+            const mensagemFinal = `\n\n*Total Estimado: ${valorTotal}*`;
+            
+            const urlFinal = `https://wa.me/${numeroTelefone}?text=${encodeURIComponent(mensagemIntro + listaServicos + mensagemFinal)}`;
+            
+            window.open(urlFinal, '_blank');
+        }
+    </script>
+</body>
+</html>
